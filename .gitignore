@@ -1,0 +1,51 @@
+# ===== Keil MDK-ARM / uVision 生成文件 =====
+
+# 编译输出目录（.o/.d/.axf/.hex/.map/... 全部可重新生成）
+**/MDK-ARM/foc_learn/
+
+# 编译、汇编、链接中间文件（输出目录改名时也能覆盖）
+**/MDK-ARM/**/*.o
+**/MDK-ARM/**/*.d
+**/MDK-ARM/**/*.crf
+**/MDK-ARM/**/*.dep
+**/MDK-ARM/**/*.lnp
+**/MDK-ARM/**/*.axf
+**/MDK-ARM/**/*.elf
+**/MDK-ARM/**/*.hex
+**/MDK-ARM/**/*.bin
+**/MDK-ARM/**/*.map
+**/MDK-ARM/**/*.lst
+**/MDK-ARM/**/*.sct
+**/MDK-ARM/**/*.iex
+**/MDK-ARM/**/*.htm
+**/MDK-ARM/**/*.build_log.*
+
+# Event Recorder 调试用的桩文件，编译时由 MDK 自动生成
+**/MDK-ARM/*.scvd
+
+# 个人界面布局（窗口位置、断点、书签等，与机器/用户相关）
+**/MDK-ARM/*.uvguix.*
+**/MDK-ARM/*.uvguix
+
+# 工程配置自动备份
+*.bak
+*.uvprojx.bak
+*.uvoptx.bak
+*.__i
+
+# ===== STM32CubeMX 生成文件 =====
+
+# 由 foc_learn.ioc 自动重新生成
+.mxproject
+
+# ===== 系统 / 编辑器临时文件 =====
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.log
+*.tmp
+*.zip
+*.7z
+*.rar
