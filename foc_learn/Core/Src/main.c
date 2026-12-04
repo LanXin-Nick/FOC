@@ -19,6 +19,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
 #include "dma.h"
+#include "spi.h"
 #include "usart.h"
 #include "gpio.h"
 
@@ -88,8 +89,10 @@ int main(void)
   MX_GPIO_Init();
   MX_DMA_Init();
   MX_USART2_UART_Init();
+  MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
-
+  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET); // 磁编码器mt6701 SPI的片选引脚
+  HAL_SPI_TransmitReceive_DMA(&hspi1, ufoc.mt6701_tx_data, ufoc.mt6701_rx_data, 3);
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -99,33 +102,11 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    switch (ufoc.led_state)
-    {
-      case 0:
-      {
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_15, GPIO_PIN_RESET);
-      }
-      break;
-      
-      case 1:
-      {
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_15, GPIO_PIN_SET);
-      }
-      break;
-      
-      case 2:
-      {
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_15, GPIO_PIN_RESET);
-        HAL_Delay(500);
-        HAL_GPIO_WritePin(GPIOB, GPIO_PIN_15, GPIO_PIN_SET);
-        HAL_Delay(500);
-      }
-      break;
-      
-      default:
-        ufoc.led_state = 0;
-      break;
-    }
+    printf("电机理论角度%.3f，编码器角度%.3f\n\r", rad2deg(ufoc.motor_logic_angle),rad2deg(ufoc.encoder_angle));
+    HAL_Delay(100);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_15, GPIO_PIN_SET);
+    HAL_Delay(100);
+    HAL_GPIO_WritePin(GPIOB, GPIO_PIN_15, GPIO_PIN_RESET);
   }
   /* USER CODE END 3 */
 }
