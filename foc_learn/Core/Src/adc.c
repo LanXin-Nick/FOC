@@ -24,6 +24,7 @@
 #include "arm_math.h"
 #include "work.h"
 #include "foc.h"
+#include "hardware_driver.h"
 /* USER CODE END 0 */
 
 ADC_HandleTypeDef hadc1;
@@ -251,52 +252,7 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
     float i_1 = u_1 / R_SHUNT / OP_GAIN;
     float i_2 = u_2 / R_SHUNT / OP_GAIN;
 
-    static uint16_t cnt = 0;
-    ufoc.foc1_model.vd = 0;
-    ufoc.foc1_model.vq = 5.0f;
-//    if (cnt > 10)
-    {
-      ufoc.foc1_model.rotor_angle += 0.04;
-      cnt = 0;
-    }
-    cnt++;
-    if (ufoc.foc1_model.rotor_angle > 2 * PI)
-    {
-      ufoc.foc1_model.rotor_angle -= 2 * PI;
-    }
-    Reverse_Park(&ufoc.foc1_model);
-    Reverse_Clark(&ufoc.foc1_model);
-    Zero_Sequence_Injection(&ufoc.foc1_model);
-    Set_Foc1_PWM_Duty(&ufoc.foc1_model);
-    switch (ufoc.motor_control_type)
-    {
-      case FOC_TYPE_CLOSE:
-      {
-        
-      }
-      break;
-      
-      case FOC_TYPE_SPEED:
-      {
-        
-      }
-      break;
-      
-      case FOC_TYPE_CURRENT:
-      {
-        
-      }
-      break;
-      
-      case FOC_TYPE_POSITION:
-      {
-        
-      }
-      break;
-      
-      default:
-      break;
-    }
+    Motor_Run();
   }
 }
 /* USER CODE END 1 */

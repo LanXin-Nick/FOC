@@ -617,6 +617,11 @@
               <FileType>1</FileType>
               <FilePath>..\User\src\vofa.c</FilePath>
             </File>
+            <File>
+              <FileName>hardware_driver.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\src\hardware_driver.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

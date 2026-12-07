@@ -3,33 +3,16 @@
 
 #include "stdint.h"
 #include "config.h"
+#include "foc.h"
 
 typedef enum
 {
-  FOC_TYPE_CLOSE = 0,
-  FOC_TYPE_SPEED,
-  FOC_TYPE_CURRENT,
-  FOC_TYPE_POSITION
+  FOC_TYPE_CLOSE = 0,//关闭FOC控制
+  FOC_TYPE_OPEN_LOOP,//开环控制
+  FOC_TYPE_SPEED_LOOP,//速度闭环控制
+  FOC_TYPE_CURRENT_LOOP,//电流闭环控制
+  FOC_TYPE_POSITION_LOOP,//位置闭环控制
 }u_foc_type;
-
-typedef struct
-{
-  float vd;//d轴电压
-  float vq;//q轴电压
-  float rotor_angle;//转子电角度
-  float valpha;//alpha轴电压
-  float vbeta;//beta轴电压
-  float vu;//u相电压
-  float vv;//v相电压
-  float vw;//w相电压
-  float v0;//零序电压
-  float vu_mod;//u相调制电压
-  float vv_mod;//v相调制电压
-  float vw_mod;//w相调制电压
-  uint16_t pwm_duty_u;//u相占空比
-  uint16_t pwm_duty_v;//v相占空比
-  uint16_t pwm_duty_w;//w相占空比
-}foc1_model_t;
 
 typedef struct
 {

@@ -30,6 +30,7 @@
 #include "work.h"
 #include "foc.h"
 #include "vofa.h"
+#include "hardware_driver.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -99,34 +100,12 @@ int main(void)
   MX_TIM1_Init();
   MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
-  Set_Motor_PID(
-      3.5, 0, 7,
-      0.02, 0.001, 0,
-      1.2, 0.02, 0,
-      1.2, 0.02, 0);
-      
-  HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET); // 磁编码器mt6701 SPI的片选引�?
-  HAL_SPI_TransmitReceive_DMA(&hspi1, ufoc.mt6701_tx_data, ufoc.mt6701_rx_data, 3);
-  HAL_Delay(10); // 延时�?会，让角度变量被赋�?�，不然默认角度�?0
-  
-  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_1);
-  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_2);
-  HAL_TIM_PWM_Start(&htim1, TIM_CHANNEL_3);
-  HAL_TIM_Base_Start_IT(&htim3);
-  HAL_ADCEx_Calibration_Start(&hadc1);
-  HAL_ADCEx_Calibration_Start(&hadc2);
-  HAL_ADCEx_InjectedStart_IT(&hadc1);
-  HAL_ADCEx_InjectedStart(&hadc2);
-  
+  Hardware_Driver_Init();
+  Device_Init();
   /* USER CODE END 2 */
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  Set_Pwm_Duty(0.5, 0, 0);            // d轴强拖，形成SVPWM模型中的基础矢量1，即对应转子零度位置
-  HAL_Delay(400);                     // 保持�?会，此时要保证电机处于供电状�?
-  ufoc.rotor_zero_angle = ufoc.encoder_angle;
-  Set_Pwm_Duty(0, 0, 0); // 松开电机
-  HAL_Delay(100);
   
   while (1)
   {

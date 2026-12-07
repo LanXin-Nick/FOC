@@ -6,4 +6,6 @@
 
 extern u_foc_t ufoc;
 
+void Device_Init(void);
+void Motor_Run(void);
 #endif

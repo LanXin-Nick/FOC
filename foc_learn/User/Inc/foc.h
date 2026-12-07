@@ -1,17 +1,32 @@
 #ifndef __FOC_H
 #define __FOC_H
 
-#include "Include.h"
+#include "stdint.h"
 
-void Set_Pwm_Duty(float du, float dv, float dw);
+typedef struct
+{
+  float udc;//总线电压
+  float vd;//d轴电压
+  float vq;//q轴电压
+  float rotor_angle;//转子电角度
+  float valpha;//alpha轴电压
+  float vbeta;//beta轴电压
+  float vu;//u相电压
+  float vv;//v相电压
+  float vw;//w相电压
+  float v0;//零序电压
+  float vu_mod;//u相调制电压
+  float vv_mod;//v相调制电压
+  float vw_mod;//w相调制电压
+  uint16_t pwm_duty_u;//u相占空比
+  uint16_t pwm_duty_v;//v相占空比
+  uint16_t pwm_duty_w;//w相占空比
+  uint16_t pwm_period;//PWM周期
+}foc1_model_t;
 
-void Set_Motor_PID(float position_p, float position_i, float position_d,
-    float speed_p, float speed_i, float speed_d,
-    float torque_d_p, float torque_d_i, float torque_d_d,
-    float torque_q_p, float torque_q_i, float torque_q_d);
-
+void FOC1_Model_Init(foc1_model_t *foc_model, float udc, uint16_t pwm_period);
 void Reverse_Park(foc1_model_t *foc_model);
 void Reverse_Clark(foc1_model_t *foc_model);
 void Zero_Sequence_Injection(foc1_model_t *foc_model);
-void Set_Foc1_PWM_Duty(foc1_model_t *foc_model);
+void FOC_Voltage_Control(foc1_model_t *foc_model);
 #endif

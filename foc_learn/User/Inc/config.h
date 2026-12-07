@@ -17,4 +17,5 @@
 #define MAX_CURRENT 2          // 最大q轴电流，安培A
 #define ADC_REFERENCE_VOLT 3.3 // 电流采样adc参考电压，伏
 #define ADC_BITS 12            // ADC精度，bit
+#define UDC 12.0f               // 总线电压，伏
 #endif
