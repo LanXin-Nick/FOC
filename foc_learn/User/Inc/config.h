@@ -18,4 +18,6 @@
 #define ADC_REFERENCE_VOLT 3.3 // 电流采样adc参考电压，伏
 #define ADC_BITS 12            // ADC精度，bit
 #define UDC 12.0f               // 总线电压，伏
+#define FOC_HZ 20000.0f           //ADC回调计算得(72000000/2)/1800
+#define FOC_DT (1.0f / FOC_HZ)
 #endif

@@ -33,6 +33,7 @@ typedef struct
   float max_speed;       // 串级控制时的最大速度，单位rad/s
   float max_torque_norm; // 串级控制时的最大q轴力矩，0~1
   foc1_model_t foc1_model;
+  speed_loop_angle_gen_t speed_loop;
 }u_foc_t;
 
 #endif
