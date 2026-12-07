@@ -253,10 +253,10 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef *hadc)
 
     static uint16_t cnt = 0;
     ufoc.foc1_model.vd = 0;
-    ufoc.foc1_model.vq = 15;
+    ufoc.foc1_model.vq = 5.0f;
 //    if (cnt > 10)
     {
-      ufoc.foc1_model.rotor_angle += 0.01;
+      ufoc.foc1_model.rotor_angle += 0.04;
       cnt = 0;
     }
     cnt++;
