@@ -21,7 +21,7 @@
 #include "spi.h"
 
 /* USER CODE BEGIN 0 */
-#include "Include.h"
+#include "work.h"
 /* USER CODE END 0 */
 
 SPI_HandleTypeDef hspi1;
@@ -159,9 +159,9 @@ void HAL_SPI_MspDeInit(SPI_HandleTypeDef* spiHandle)
 uint8_t calculate_crc(uint32_t data)
 {
   uint8_t crc = 0;
-  uint32_t polynomial = 0x43; // (X^6 + X + 1)的二进制值
+  uint32_t polynomial = 0x43; // (X^6 + X + 1)的二进制�?
 
-  // (D[13:0] 和 Mg[3:0])
+  // (D[13:0] �? Mg[3:0])
   for (int i = 17; i >= 0; i--)
   {
     uint8_t bit = (data >> i) & 1;
@@ -189,7 +189,7 @@ void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef *hspi)
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);
     int angle_raw = (ufoc.mt6701_rx_data[1] >> 2) | (ufoc.mt6701_rx_data[0] << 6);
 
-    // crc校验，不通过则放弃本次角度数据
+    // crc校验，不通过则放弃本次角度数�?
     uint8_t crc_raw = ufoc.mt6701_rx_data[2] & ((1 << 6) - 1);
     uint32_t crc_data = (ufoc.mt6701_rx_data[0] << 16 | ufoc.mt6701_rx_data[1] << 8 | ufoc.mt6701_rx_data[2]) >> 6;
     if (calculate_crc(crc_data) != crc_raw)
@@ -202,7 +202,7 @@ void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef *hspi)
     ufoc.encoder_angle = 2 * PI * angle_raw / (1 << 14);
 
     static float encoder_angle_last = 0;
-    /****encoder_angle_last默认值是0，不能用于计算，要先赋值一次****/
+    /****encoder_angle_last默认值是0，不能用于计算，要先赋�?�一�?****/
     static int once = 1;
     if (once)
     {
@@ -211,10 +211,10 @@ void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef *hspi)
     }
     /*************/
     float _encoder_angle = ufoc.encoder_angle;
-    // 角度差值，用于累计多圈逻辑角度
+    // 角度差�?�，用于累计多圈逻辑角度
     float diff_angle = cycle_diff(_encoder_angle - encoder_angle_last, 2 * PI);
     encoder_angle_last = _encoder_angle;
-    // 实现周期操作，将motor_logic_angle转到周期内
+    // 实现周期操作，将motor_logic_angle转到周期�?
     ufoc.motor_logic_angle = cycle_diff(ufoc.motor_logic_angle + diff_angle, 6 * PI);
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
     HAL_SPI_TransmitReceive_DMA(&hspi1, ufoc.mt6701_rx_data, ufoc.mt6701_rx_data, 3);

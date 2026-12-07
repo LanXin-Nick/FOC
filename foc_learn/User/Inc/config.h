@@ -6,5 +6,15 @@
 #define PI 3.14159265358979f
 #define deg2rad(a) (PI * (a) / 180)
 #define rad2deg(a) (180 * (a) / PI)
+#define MOTOR_SPEED_FREQ 930
+#define MOTOR_PWM_FREQ 40000
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
+// 电路参数：
+#define R_SHUNT 0.02           // 电流采样电阻，欧姆
+#define OP_GAIN 50             // 运放放大倍数
+#define MAX_CURRENT 2          // 最大q轴电流，安培A
+#define ADC_REFERENCE_VOLT 3.3 // 电流采样adc参考电压，伏
+#define ADC_BITS 12            // ADC精度，bit
 #endif

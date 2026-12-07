@@ -57,6 +57,8 @@ void Error_Handler(void);
 /* USER CODE END EFP */
 
 /* Private defines -----------------------------------------------------------*/
+#define FOC_PWM_FREQ MOTOR_PWM_FREQ
+#define FOC_SPEED_FREQ MOTOR_SPEED_FREQ
 
 /* USER CODE BEGIN Private defines */
 
