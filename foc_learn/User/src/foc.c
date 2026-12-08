@@ -107,5 +107,10 @@ void Speed_Loop_Angle_Gen_Update(speed_loop_angle_gen_t *slag)
   slag->angle_integral += slag->speed_integral * slag->dt;
 
   slag->current_speed = slag->speed_integral;
-  slag->current_angle = fmodf(slag->angle_integral, _2PI); // 保持角度在0~2π范围内
+  
+  if (slag->angle_integral > _2PI)
+  {
+    slag->angle_integral -= _2PI;
+  }
+  slag->current_angle = slag->angle_integral; // 保持角度在0~2π范围内
 }

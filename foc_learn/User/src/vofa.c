@@ -15,7 +15,7 @@ void Send_Vofa_Data(void)
     return; // 上一帧还没发送完成，本次不发送，避免覆盖 DMA 正在发送的数据
   }
 
-  vofadata.cn_data_buf[0] = ufoc.foc1_model.rotor_angle;
+  vofadata.cn_data_buf[0] = ufoc.encoder_angle;//ufoc.foc1_model.rotor_angle;
   vofadata.cn_data_buf[1] = ufoc.speed_loop.target_speed;//ufoc.foc1_model.valpha;
   vofadata.cn_data_buf[2] = ufoc.speed_loop.current_speed;//ufoc.foc1_model.vbeta;
   vofadata.cn_data_buf[3] = ufoc.foc1_model.vu;

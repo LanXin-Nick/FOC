@@ -220,4 +220,15 @@ void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef *hspi)
     HAL_SPI_TransmitReceive_DMA(&hspi1, ufoc.mt6701_rx_data, ufoc.mt6701_rx_data, 3);
   }
 }
+
+void HAL_SPI_ErrorCallback(SPI_HandleTypeDef *hspi)
+{
+  if (hspi->Instance == SPI1)
+  {
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
+    HAL_SPI_TransmitReceive_DMA(&hspi1, ufoc.mt6701_rx_data, ufoc.mt6701_rx_data, 3);
+  }
+  return;
+}
 /* USER CODE END 1 */

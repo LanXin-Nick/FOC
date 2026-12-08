@@ -38,7 +38,7 @@ void Motor_Run(void)
 
         if (ufoc.foc1_model.rotor_angle > 2 * PI)
         {
-        ufoc.foc1_model.rotor_angle -= 2 * PI;
+          ufoc.foc1_model.rotor_angle -= 2 * PI;
         }
         FOC_Voltage_Control(&ufoc.foc1_model);
         Set_Timer1_Channel_PWM_Duty(ufoc.foc1_model.pwm_duty_u, ufoc.foc1_model.pwm_duty_v, ufoc.foc1_model.pwm_duty_w);

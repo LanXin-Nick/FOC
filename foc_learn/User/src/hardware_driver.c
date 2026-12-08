@@ -111,11 +111,9 @@ void Stop_ADC_Sample_Channel(void)
  */
 void Set_Timer1_Channel_PWM_Duty(uint16_t duty_u, uint16_t duty_v, uint16_t duty_w)
 {
-  __disable_irq();
   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_1, duty_u);
   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_2, duty_v);
   __HAL_TIM_SET_COMPARE(&htim1, TIM_CHANNEL_3, duty_w);
-  __enable_irq();
 }
 
 /**
