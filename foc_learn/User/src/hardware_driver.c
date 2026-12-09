@@ -8,11 +8,20 @@
  * @brief  启动磁编码器读取
  * @param  无
  * @retval 无
+ * @note   重启时检查返回值：如果上一次传输的 DMA 句柄还没释放（HAL_BUSY）或出错，
+ *         HAL_SPI_TransmitReceive_DMA() 会把 SPI 留在 BUSY_TX_RX 状态且不产生任何回调，
+ *         链式读取就永久停止。这里用 HAL_SPI_Abort() 清掉残留的 DMA/SPI 状态后重试一次。
  */
 void Start_Magnetic_Encoder_Read(void)
 {
   HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET); // 磁编码器mt6701 SPI的片选引脚拉低，开始读取
-  HAL_SPI_TransmitReceive_DMA(&hspi1, ufoc.mt6701_tx_data, ufoc.mt6701_rx_data, 3);
+
+  if (HAL_SPI_TransmitReceive_DMA(&hspi1, ufoc.mt6701_tx_data, ufoc.mt6701_rx_data, 3) != HAL_OK)
+  {
+    HAL_SPI_Abort(&hspi1);
+    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
+    HAL_SPI_TransmitReceive_DMA(&hspi1, ufoc.mt6701_tx_data, ufoc.mt6701_rx_data, 3);
+  }
 }
 
 /**
