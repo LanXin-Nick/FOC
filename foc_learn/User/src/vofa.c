@@ -22,8 +22,8 @@ void Send_Vofa_Data(void)
   vofadata.cn_data_buf[4] = ufoc.foc1_model.vv;
   vofadata.cn_data_buf[5] = ufoc.foc1_model.vw;
   vofadata.cn_data_buf[6] = ufoc.foc1_model.vu_mod;
-  vofadata.cn_data_buf[7] = ufoc.encoder.origin_adc_value;
-  vofadata.cn_data_buf[8] = ufoc.encoder.motor_zero_adc_value;
+  vofadata.cn_data_buf[7] = ufoc.td_tracker.input_u;
+  vofadata.cn_data_buf[8] = ufoc.foc1_model.vq;
 
   memcpy(vofadata.byte_data_buf, vofadata.cn_data_buf, VOFA_CHANNEL_NUM * 4);
   vofadata.byte_data_buf[VOFA_DATA_LEN - 4] = 0x00;

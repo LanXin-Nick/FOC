@@ -1,6 +1,7 @@
 #include "work.h"
 #include "tim.h"
 #include "hardware_driver.h"
+#include "td_trcaker.h"
 
 u_foc_t ufoc;
 
@@ -11,6 +12,7 @@ void Device_Init(void)
 {
     memset(&ufoc, 0, sizeof(u_foc_t));
     ufoc.motor_control_type = FOC_TYPE_GET_ZERO;
+    TD_Tracker_Init(&ufoc.td_tracker, 10, 1, FOC_DT);
     ufoc.time_count = 0;
     Start_Magnetic_Encoder_Read();
     HAL_Delay(10); // 等待磁编码器mt6701上电稳定，避免读取到错误数据
@@ -62,10 +64,9 @@ void Motor_Run(void)
 
     case FOC_TYPE_OPEN_LOOP:
         /* 开环控制逻辑 */
-//        ufoc.foc1_model.vd = 0;
-//        ufoc.foc1_model.vq = 5;
+        ufoc.foc1_model.vd = 0;
+        ufoc.foc1_model.vq = TD_Tracker_Update(&ufoc.td_tracker, ufoc.td_tracker.input_u); // 使用TD跟踪器生成的信号作为vq输入
 
-//        ufoc.foc1_model.rotor_angle += 0.04;
         ufoc.foc1_model.rotor_angle = ufoc.encoder.rotor_angle;
 
         if (ufoc.foc1_model.rotor_angle > 2 * PI)

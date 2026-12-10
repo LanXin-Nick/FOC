@@ -5,6 +5,7 @@
 #include "config.h"
 #include "foc.h"
 #include "encoder.h"
+#include "td_trcaker.h"
 
 typedef enum
 {
@@ -26,6 +27,7 @@ typedef struct
   encoder_t encoder;
   foc1_model_t foc1_model;
   speed_loop_angle_gen_t speed_loop;
+  td_tracker_t td_tracker;
 }u_foc_t;
 
 #endif

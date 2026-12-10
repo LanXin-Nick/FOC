@@ -314,7 +314,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>3</Optim>
+            <Optim>1</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -616,6 +616,11 @@
               <FileName>communication.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\src\communication.c</FilePath>
+            </File>
+            <File>
+              <FileName>td_trcaker.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\src\td_trcaker.c</FilePath>
             </File>
             <File>
               <FileName>vofa.c</FileName>
