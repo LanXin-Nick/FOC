@@ -1,18 +1,7 @@
 #include "foc.h"
 #include "math.h"
+#include "config.h"
 
-#define _2PI 6.28318530717958f
-/**
- * @brief  初始化FOC控制器
- * @param  foc_model: FOC控制器模型结构体指针
- * @param  udc: 总线电压，单位V
- * @param  pwm_period: PWM周期
- */
-void FOC1_Model_Init(foc1_model_t *foc_model, float udc, uint16_t pwm_period)
-{
-  foc_model->udc = udc;
-  foc_model->pwm_period = pwm_period;
-}
 
 /**
  * @brief  反Park变换
@@ -53,9 +42,9 @@ void Zero_Sequence_Injection(foc1_model_t *foc_model)
   foc_model->vv_mod = v0 + foc_model->vv;
   foc_model->vw_mod = v0 + foc_model->vw;
 
-  foc_model->pwm_duty_u = ((foc_model->vu_mod + v0) / foc_model->udc + 0.5f) * foc_model->pwm_period;
-  foc_model->pwm_duty_v = ((foc_model->vv_mod + v0) / foc_model->udc + 0.5f) * foc_model->pwm_period;
-  foc_model->pwm_duty_w = ((foc_model->vw_mod + v0) / foc_model->udc + 0.5f) * foc_model->pwm_period;
+  foc_model->pwm_duty_u = ((foc_model->vu_mod + v0) / UDC + 0.5f) * MOTOR_PWM_PERIOD;
+  foc_model->pwm_duty_v = ((foc_model->vv_mod + v0) / UDC + 0.5f) * MOTOR_PWM_PERIOD;
+  foc_model->pwm_duty_w = ((foc_model->vw_mod + v0) / UDC + 0.5f) * MOTOR_PWM_PERIOD;
 }
 
 /**

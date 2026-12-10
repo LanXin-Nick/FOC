@@ -608,6 +608,11 @@
               <FilePath>..\User\src\foc.c</FilePath>
             </File>
             <File>
+              <FileName>encoder.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\User\src\encoder.c</FilePath>
+            </File>
+            <File>
               <FileName>communication.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\User\src\communication.c</FilePath>

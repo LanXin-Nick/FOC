@@ -15,15 +15,15 @@ void Send_Vofa_Data(void)
     return; // 上一帧还没发送完成，本次不发送，避免覆盖 DMA 正在发送的数据
   }
 
-  vofadata.cn_data_buf[0] = ufoc.encoder_angle;//ufoc.foc1_model.rotor_angle;
-  vofadata.cn_data_buf[1] = ufoc.speed_loop.target_speed;//ufoc.foc1_model.valpha;
-  vofadata.cn_data_buf[2] = ufoc.speed_loop.current_speed;//ufoc.foc1_model.vbeta;
+  vofadata.cn_data_buf[0] = ufoc.encoder.encoder_angle;//ufoc.foc1_model.rotor_angle;
+  vofadata.cn_data_buf[1] = ufoc.encoder.mechanical_angle;//ufoc.foc1_model.valpha;
+  vofadata.cn_data_buf[2] = ufoc.encoder.rotor_angle;//ufoc.foc1_model.vbeta;
   vofadata.cn_data_buf[3] = ufoc.foc1_model.vu;
   vofadata.cn_data_buf[4] = ufoc.foc1_model.vv;
   vofadata.cn_data_buf[5] = ufoc.foc1_model.vw;
   vofadata.cn_data_buf[6] = ufoc.foc1_model.vu_mod;
-  vofadata.cn_data_buf[7] = ufoc.foc1_model.vv_mod;
-  vofadata.cn_data_buf[8] = ufoc.foc1_model.vw_mod;
+  vofadata.cn_data_buf[7] = ufoc.encoder.origin_adc_value;
+  vofadata.cn_data_buf[8] = ufoc.encoder.motor_zero_adc_value;
 
   memcpy(vofadata.byte_data_buf, vofadata.cn_data_buf, VOFA_CHANNEL_NUM * 4);
   vofadata.byte_data_buf[VOFA_DATA_LEN - 4] = 0x00;

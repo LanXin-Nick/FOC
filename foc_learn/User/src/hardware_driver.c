@@ -16,11 +16,11 @@ void Start_Magnetic_Encoder_Read(void)
 {
   HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET); // 磁编码器mt6701 SPI的片选引脚拉低，开始读取
 
-  if (HAL_SPI_TransmitReceive_DMA(&hspi1, ufoc.mt6701_tx_data, ufoc.mt6701_rx_data, 3) != HAL_OK)
+  if (HAL_SPI_TransmitReceive_DMA(&hspi1, ufoc.encoder.tx_data, ufoc.encoder.rx_data, 3) != HAL_OK)
   {
     HAL_SPI_Abort(&hspi1);
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
-    HAL_SPI_TransmitReceive_DMA(&hspi1, ufoc.mt6701_tx_data, ufoc.mt6701_rx_data, 3);
+    HAL_SPI_TransmitReceive_DMA(&hspi1, ufoc.encoder.tx_data, ufoc.encoder.rx_data, 3);
   }
 }
 

@@ -9,8 +9,4 @@
 #include "config.h"
 #include "manager.h"
 
-//#include "work.h"
-//#include "foc.h"
-//#include "communication.h"
-//#include "vofa.h"
 #endif

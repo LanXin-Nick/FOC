@@ -160,9 +160,9 @@ void HAL_SPI_MspDeInit(SPI_HandleTypeDef* spiHandle)
 uint8_t calculate_crc(uint32_t data)
 {
   uint8_t crc = 0;
-  uint32_t polynomial = 0x43; // (X^6 + X + 1)的二进制�?
+  uint32_t polynomial = 0x43; // (X^6 + X + 1)的二进制�?
 
-  // (D[13:0] �? Mg[3:0])
+  // (D[13:0] �? Mg[3:0])
   for (int i = 17; i >= 0; i--)
   {
     uint8_t bit = (data >> i) & 1;
@@ -188,34 +188,19 @@ void HAL_SPI_TxRxCpltCallback(SPI_HandleTypeDef *hspi)
   if (hspi->Instance == SPI1)
   {
     HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);
-    int angle_raw = (ufoc.mt6701_rx_data[1] >> 2) | (ufoc.mt6701_rx_data[0] << 6);
+    uint32_t angle_adc = (ufoc.encoder.rx_data[1] >> 2) | (ufoc.encoder.rx_data[0] << 6);
 
-    // crc校验，不通过则放弃本次角度数�?
-    uint8_t crc_raw = ufoc.mt6701_rx_data[2] & ((1 << 6) - 1);
-    uint32_t crc_data = (ufoc.mt6701_rx_data[0] << 16 | ufoc.mt6701_rx_data[1] << 8 | ufoc.mt6701_rx_data[2]) >> 6;
+    // crc校验，不通过则放弃本次角度数据
+    uint8_t crc_raw = ufoc.encoder.rx_data[2] & ((1 << 6) - 1);
+    uint32_t crc_data = (ufoc.encoder.rx_data[0] << 16 | ufoc.encoder.rx_data[1] << 8 | ufoc.encoder.rx_data[2]) >> 6;
     if (calculate_crc(crc_data) != crc_raw)
     {
       Start_Magnetic_Encoder_Read();
       return;
     }
 
-    ufoc.encoder_angle = 2 * PI * angle_raw / (1 << 14);
+    Encoder_Update(&ufoc.encoder, angle_adc);
 
-    static float encoder_angle_last = 0;
-    /****encoder_angle_last默认值是0，不能用于计算，要先赋�?�一�?****/
-    static int once = 1;
-    if (once)
-    {
-      once = !once;
-      encoder_angle_last = ufoc.encoder_angle;
-    }
-    /*************/
-    float _encoder_angle = ufoc.encoder_angle;
-    // 角度差�?�，用于累计多圈逻辑角度
-    float diff_angle = cycle_diff(_encoder_angle - encoder_angle_last, 2 * PI);
-    encoder_angle_last = _encoder_angle;
-    // 实现周期操作，将motor_logic_angle转到周期�?
-    ufoc.motor_logic_angle = cycle_diff(ufoc.motor_logic_angle + diff_angle, 6 * PI);
     Start_Magnetic_Encoder_Read(); // 内部已做返回值检查 + 失败时 Abort 重试
   }
 }

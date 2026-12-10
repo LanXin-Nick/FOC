@@ -10,11 +10,10 @@ u_foc_t ufoc;
 void Device_Init(void)
 {
     memset(&ufoc, 0, sizeof(u_foc_t));
-    ufoc.motor_control_type = FOC_TYPE_SPEED_LOOP;
+    ufoc.motor_control_type = FOC_TYPE_GET_ZERO;
+    ufoc.time_count = 0;
     Start_Magnetic_Encoder_Read();
     HAL_Delay(10); // 等待磁编码器mt6701上电稳定，避免读取到错误数据
-    ufoc.rotor_zero_angle = ufoc.encoder_angle; // 将当前编码器角度作为转子零度偏移值
-    FOC1_Model_Init(&ufoc.foc1_model, UDC, htim1.Instance->ARR); // 初始化FOC控制器，总线电压12V,PWM周期htim1.Instance->ARR
     Speed_Loop_Angle_Gen_Init(&ufoc.speed_loop, 50, 0, 0.0001, FOC_DT);
 }
 
@@ -29,12 +28,45 @@ void Motor_Run(void)
         /* 关闭FOC控制逻辑 */
         break;
 
+    case FOC_TYPE_GET_ZERO:
+        /* 获取电机零点位置逻辑 */
+        if (ufoc.time_count == 0)
+        {
+            ufoc.foc1_model.vd = 0.5;
+            ufoc.foc1_model.vq = 0;
+            ufoc.foc1_model.rotor_angle = 0;
+            FOC_Voltage_Control(&ufoc.foc1_model);
+            Set_Timer1_Channel_PWM_Duty(ufoc.foc1_model.pwm_duty_u, ufoc.foc1_model.pwm_duty_v, ufoc.foc1_model.pwm_duty_w);
+        }
+        else if (ufoc.time_count >= 10000)
+        {
+            ufoc.encoder.motor_zero_adc_value = ufoc.encoder.origin_adc_value; // 记录电机零点位置ADC值
+            ufoc.foc1_model.vd = 0;
+            ufoc.foc1_model.vq = 0;
+            ufoc.foc1_model.rotor_angle = 0;
+            FOC_Voltage_Control(&ufoc.foc1_model);
+            Set_Timer1_Channel_PWM_Duty(ufoc.foc1_model.pwm_duty_u, ufoc.foc1_model.pwm_duty_v, ufoc.foc1_model.pwm_duty_w);
+            ufoc.motor_control_type = FOC_TYPE_OPEN_LOOP; // 切换到开环控制
+        }
+
+        if (ufoc.motor_control_type == FOC_TYPE_GET_ZERO)
+        {
+            ufoc.time_count++;
+        }
+        else
+        {
+            ufoc.time_count = 0;
+        }
+
+        break;
+
     case FOC_TYPE_OPEN_LOOP:
         /* 开环控制逻辑 */
-        ufoc.foc1_model.vd = 0;
-        ufoc.foc1_model.vq = 5;
+//        ufoc.foc1_model.vd = 0;
+//        ufoc.foc1_model.vq = 5;
 
-        ufoc.foc1_model.rotor_angle += 0.04;
+//        ufoc.foc1_model.rotor_angle += 0.04;
+        ufoc.foc1_model.rotor_angle = ufoc.encoder.rotor_angle;
 
         if (ufoc.foc1_model.rotor_angle > 2 * PI)
         {

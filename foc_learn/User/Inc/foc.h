@@ -9,7 +9,6 @@
  */
 typedef struct
 {
-  float udc;//总线电压
   float vd;//d轴电压
   float vq;//q轴电压
   float rotor_angle;//转子电角度
@@ -25,7 +24,6 @@ typedef struct
   uint16_t pwm_duty_u;//u相占空比
   uint16_t pwm_duty_v;//v相占空比
   uint16_t pwm_duty_w;//w相占空比
-  uint16_t pwm_period;//PWM周期
 }foc1_model_t;
 
 /**
@@ -47,7 +45,6 @@ typedef struct
   float current_angle;//当前角度，单位rad
 }speed_loop_angle_gen_t;
 
-void FOC1_Model_Init(foc1_model_t *foc_model, float udc, uint16_t pwm_period);
 void Reverse_Park(foc1_model_t *foc_model);
 void Reverse_Clark(foc1_model_t *foc_model);
 void Zero_Sequence_Injection(foc1_model_t *foc_model);
